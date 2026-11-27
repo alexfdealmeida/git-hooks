@@ -319,7 +319,8 @@ if ! ( [ "$isSCMProfile" == true ] && [[ "$commitMessage" == *"--no-verify-polic
 
 	if [ "$repositoryUsesGSKFlow" == true ]; then
 		if ! ( [ "$isSCMProfile" == true ] && [[ "$commitMessage" == *"--no-verify-message-pattern"* ]] ); then
-			if [ "$currentBranchName" == "$BRANCH_DEVELOP" ] || [ "$currentBranchName" == "$BRANCH_PRODUCTION" ] || [ "$currentBranchName" == "$BRANCH_MAIN" ] || [ "$currentBranchName" == "$BRANCH_MAIN_RC" ]; then
+			if [ "$currentBranchName" == "$BRANCH_DEVELOP" ] || [ "$currentBranchName" == "$BRANCH_PRODUCTION" ] || [ "$currentBranchName" == "$BRANCH_MAIN" ] || [ "$currentBranchName" == "$BRANCH_MAIN_RC" ] ||
+			   [[ "$currentBranchName" =~ $REGEX_PRODUCTION_VERSION ]] || [[ "$currentBranchName" =~ $REGEX_MAIN_VERSION ]]; then
 				echo "$tagHookName $MESSAGE_ERROR"
 				echo "Nao eh permitido fazer um commit diretamente no branch '$currentBranchName'!"
 				exit 1
